@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ámbar Perfumes</title>
+<meta name="theme-color" content="#050505">
+<link rel="stylesheet" href="styles.css">
+</head><body>
+<header class="top">
+ <div class="top-row">
+  <button class="ic" id="sbtn" aria-label="Buscar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+  <a class="brandmark" href="#top" aria-label="Ámbar Perfumería CR"><span>ÁMBAR</span><small>PERFUMERÍA CR</small></a>
+  <button class="ic" id="cartbtn" aria-label="Ver pedido"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 016 0"/></svg><i id="cc">0</i></button>
+ </div>
+ <nav><a href="#catalogo" data-go="todos">Perfumes</a><a href="#catalogo" data-go="arabe">Árabes</a><a href="#catalogo" data-go="diseno">Diseñador</a><a href="#guia">Cómo pedir</a><a href="#contacto">Contáctanos</a></nav>
+</header>
+
+<section class="hero" id="top">
+ <div class="hero-bg" aria-hidden="true"></div>
+ <div class="hero-in">
+  <h1>Perfumes <br>originales <br><em>en</em> Cartago <span>y todo Costa Rica</span></h1>
+  <p>Árabes y de diseñador, nuevos y sellados. Elegí tu fragancia, armá tu pedido y lo cerramos directo por WhatsApp.</p>
+  <div class="hero-b"><a class="btn gold" href="#catalogo">Ver catálogo</a><a class="lnk" href="#guia">¿Cómo pedir? ↓</a></div>
+  <form class="hsearch" id="hform"><input type="search" id="hq" placeholder="¿Ya sabés cuál buscás? Ej: Khamrah, Odyssey…" aria-label="Buscar perfume"><button class="btn gold sm">Buscar</button></form>
+ </div>
+ <img class="hero-logo" src="img/logo.jpg" alt="Ámbar Perfumería CR" width="600" height="600">
+</section>
+
+<section class="trust">
+ <div><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg><p><b>100% originales</b><span>Perfumes nuevos y sellados</span></p></div>
+ <div><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v11H8l-4 4V5z"/></svg><p><b>Pedido por WhatsApp</b><span>Directo, sin vueltas</span></p></div>
+ <div><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg><p><b>Pagás fácil</b><span>Se coordina contigo</span></p></div>
+ <div><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6 7-11a7 7 0 10-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><p><b>Cartago, Costa Rica</b><span>Entrega coordinada</span></p></div>
+</section>
+
+<section class="sec" id="estilo">
+ <p class="eyebrow">Elegí tu estilo</p>
+ <h2>Dos mundos, una sola colección</h2>
+ <p class="lead">Fragancias árabes que se llevan todas las miradas y clásicos de diseñador de siempre.</p>
+ <div class="size-grid" id="sizes"></div>
+</section>
+
+<section class="sec alt" id="destacados">
+ <p class="eyebrow">Colección seleccionada</p>
+ <h2>Elegí por dónde empezar</h2>
+ <div class="ctabs" id="ftabs"></div>
+ <div class="grid feat" id="fgrid"></div>
+ <p class="center"><a class="btn out" href="#catalogo" id="seeall">Ver catálogo completo →</a></p>
+</section>
+
+<section class="sec" id="catalogo">
+ <p class="eyebrow">Catálogo</p>
+ <h2>Todos los perfumes</h2>
+ <p class="lead" id="count">Cargando…</p>
+ <button class="btn out filt-t" id="filt-t">Filtros</button>
+ <div class="layout">
+  <aside id="side">
+   <details open><summary>Precio</summary>
+    <div class="pchips" id="pchips"></div>
+    <div class="pr"><input type="number" id="pmin" placeholder="Mín ₡" inputmode="numeric" aria-label="Precio mínimo"><span>—</span><input type="number" id="pmax" placeholder="Máx ₡" inputmode="numeric" aria-label="Precio máximo"></div>
+   </details>
+   <details open><summary>Marca <i id="bsel"></i></summary>
+    <input type="search" id="bq" placeholder="Buscar marca…" aria-label="Buscar marca">
+    <div class="bchips" id="brands"></div>
+   </details>
+   <button class="reset" id="reset">Limpiar filtros</button>
+  </aside>
+  <div class="mainc">
+   <input type="search" id="q" placeholder="Buscá tu perfume o marca…" aria-label="Buscar perfume">
+   <div class="tools">
+    <div class="tabs" id="tabs"></div>
+    <label class="sort">Ordenar por <select id="sort"><option value="rel">Destacados</option><option value="asc">Precio: menor a mayor</option><option value="desc">Precio: mayor a menor</option><option value="az">Nombre A–Z</option></select></label>
+   </div>
+   <div class="grid" id="grid"></div>
+   <nav class="pager" id="pager" aria-label="Páginas"></nav>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="colecciones">
+ <p class="eyebrow">Colecciones</p>
+ <h2>Encontrá lo tuyo</h2>
+ <div class="cols" id="cols"></div>
+</section>
+
+<section class="sec alt" id="guia">
+ <p class="eyebrow">Guía de compra</p>
+ <h2>Comprar en Ámbar es <em>fácil</em></h2>
+ <div class="info4">
+  <article><b>1</b><h3>Elegí tus perfumes</h3><p>Navegá el catálogo, filtrá por marca o precio y agregá al pedido los que te gusten.</p></article>
+  <article><b>2</b><h3>Envianos el pedido</h3><p>Con un toque se abre WhatsApp con tu pedido ya escrito: perfumes, cantidades y total.</p></article>
+  <article><b>3</b><h3>Confirmamos contigo</h3><p>Te confirmamos disponibilidad y coordinamos el pago y la entrega.</p></article>
+  <article><b>4</b><h3>Recibí y disfrutá</h3><p>Tu perfume original, nuevo y sellado, listo para estrenar.</p></article>
+ </div>
+</section>
+
+<section class="sec" id="faq">
+ <p class="eyebrow">Preguntas frecuentes</p>
+ <h2>Lo que siempre nos preguntan</h2>
+ <div class="faq">
+  <details><summary>¿Los perfumes son originales?</summary><p>Sí. Todos son originales, nuevos y sellados.</p></details>
+  <details><summary>¿Cómo hago mi pedido?</summary><p>Agregá los perfumes al pedido y tocá “Enviar pedido por WhatsApp”. Te llega a nuestro chat con todo el detalle.</p></details>
+  <details><summary>¿Cómo se paga y cómo es la entrega?</summary><p>Lo coordinamos contigo por WhatsApp según tu zona y lo que te quede mejor.</p></details>
+  <details><summary>¿Y si no encuentro el perfume que busco?</summary><p>Escribinos. Si no está en el catálogo, vemos si lo podemos conseguir.</p></details>
+ </div>
+</section>
+
+<section class="band" id="firma">
+ <div class="band-img" id="bandimg" role="img" aria-label="Perfume Ámbar"></div>
+ <div class="band-t"><p class="eyebrow">Edición Ámbar</p><h2>Encontrá tu próxima <em>fragancia firma</em></h2><p>Más de cien perfumes originales esperan por vos. Escribinos y te asesoramos.</p><a class="btn gold" href="#catalogo">Explorar perfumes</a></div>
+</section>
+
+<footer id="contacto">
+ <div class="f-grid">
+  <div><span class="f-logo">ÁMBAR</span><small class="f-sub">PERFUMERÍA CR</small><p>Perfumes originales árabes y de diseñador, en Cartago y con entrega coordinada en Costa Rica.</p></div>
+  <div><h4>Tienda</h4><a href="#catalogo" data-go="todos">Todos los perfumes</a><a href="#catalogo" data-go="arabe">Árabes</a><a href="#catalogo" data-go="diseno">Diseñador</a></div>
+  <div><h4>Ayuda</h4><a href="#guia">Cómo pedir</a><a href="#faq">Preguntas frecuentes</a></div>
+  <div><h4>Contacto directo</h4><a id="wa-foot" href="#">WhatsApp: 8522-6779</a><p>Cervantes, Cartago · Costa Rica</p></div>
+ </div>
+ <small class="copy">© Ámbar Perfumería CR. Todos los derechos reservados.</small>
+</footer>
+
+<a class="wa-float" id="wa-float" href="#" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" width="28" height="28" fill="#fff"><path d="M12 2.5A9.500 9.500 0 002.600 16.300L2 21.500l5.400-1.400A9.500 9.500 0 1012 2.500zm-3.300 5.200c.2 0 .4 0 .6.400l.8 1.900c.1.200 0 .4-.1.600l-.5.700c.9 1.600 2.100 2.600 3.600 3.300l.7-.8c.2-.2.400-.2.600-.1l1.900.9c.3.100.4.300.3.600-.2 1-1.100 1.700-2.100 1.700-3.400 0-6.700-3.300-6.700-6.700 0-1 .6-2 1.600-2.200z"/></svg></a>
+<button class="fab" id="fab" aria-label="Ver pedido"><span id="fn">0 perfumes</span><span id="ft">₡0</span></button>
+<div class="ov" id="ov"></div>
+<div class="ov" id="pmov"></div>
+<div class="pm" id="pm" role="dialog" aria-modal="true" aria-labelledby="pmt"></div>
+<section class="sheet" id="sh" role="dialog" aria-modal="true" aria-label="Tu pedido">
+<div class="sh-h"><h2>Tu pedido</h2><button class="x" id="cl" aria-label="Cerrar">×</button></div>
+<div class="lines" id="lines"></div>
+<div class="sh-f"><div class="tot"><span>Total</span><span id="tt">₡0</span></div>
+<input type="text" id="nm" placeholder="Tu nombre" aria-label="Tu nombre" autocomplete="name">
+<input type="text" id="nt" placeholder="Zona de entrega / comentario (opcional)" aria-label="Comentario">
+<a class="send" id="send" href="#" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a>
+<p class="sm" id="wnum"></p>
+<button class="link" id="copy">Copiar pedido</button>
+<button class="link" id="clr">Vaciar pedido</button></div></section>
+<script src="productos.js"></script>
+<script src="notas.js"></script>
+<script src="app.js"></script>
+</body></html>
