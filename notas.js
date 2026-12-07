@@ -47,7 +47,7 @@ const N={
 45:{d:"Fragancia masculina de Paris Hilton."},
 46:{d:"Fragancia masculina fresca de Halloween."},
 47:{d:"Clásico fresco y acuático, con lavanda y menta.",t:"Lavanda, menta, notas marinas",h:"Sándalo, neroli, jazmín",b:"Almizcle, ámbar, cedro, musgo de roble"},
-48:{d:"Fresco, cítrico y mediterráneo.",t:"Toronja, enebro, bergamota",h:"Romero, pimienta",b:"Musgo de roble, almizcle, incienso"},
+48:{d:"Fresco, cítrico y marino, en versión Eau de Parfum: más intensa y duradera que la clásica.",t:"Mandarina amarilla de Calabria",h:"Ciprés marino",b:"Madera de cedro",v:1},
 49:{d:"Fresco y cítrico, de Lacoste."},
 50:{d:"Fragancia femenina de Hugo Boss."},
 51:{d:"Versión helada y frutal de Hawas, fresca, con especias suaves y musgo cristalino.",t:"Manzana helada, bergamota, limón, anís estrellado",h:"Azahar, ciruela, cardamomo",b:"Musgo, madera flotante, ámbar, almizcle",v:1},
